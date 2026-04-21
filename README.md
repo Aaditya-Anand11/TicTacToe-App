@@ -4,59 +4,56 @@ Console-based Tic-Tac-Toe game (Human vs Computer) — Java.
 
 ---
 
-## UC5 — Validate User Move
+## UC9 — Check Winning Condition
 
-**Goal:** Ensure the chosen slot is within bounds and the cell is not already taken.
+**Goal:** Detect if a player has won the game after each move.
 
 **Actor:** Game System
 
 **Flow:**
 ```
-Row & col received → isValidMove() → accepted or rejected → re-prompt if invalid
+Move placed (UC6) → checkWin(symbol) → rows checked
+→ columns checked → diagonals checked → win detected or continue
 ```
 
 **Key Concepts:**
-- Conditional logic and boundary checking
-- Defensive programming
-- Integration with UC3 (input) and UC4 (index conversion)
+- Pattern Matching
+- Logical Conditions
+- Loop-Based Checks (rows and columns)
+- Hardcoded Diagonal Checks
 
-**Methods:**
+**Method:**
 | Method | Description |
 |--------|-------------|
-| `isValidMove(int row, int col)` | Returns `true` if row/col are 0–2 **and** cell equals `'-'` |
+| `checkWin(char symbol)` | Returns `true` if symbol fills any row, column, or diagonal |
 
-**Validation Rules:**
-- `row` must be `0, 1, or 2`
-- `col` must be `0, 1, or 2`
-- `board[row][col]` must be `'-'` (empty)
+**Win Patterns Checked:**
+```
+Rows:        [r][0]==[r][1]==[r][2]  for r in 0,1,2
+Columns:     [0][c]==[1][c]==[2][c]  for c in 0,1,2
+Diagonal 1:  [0][0]==[1][1]==[2][2]
+Diagonal 2:  [0][2]==[1][1]==[2][0]
+```
 
 **Sample Output:**
 ```
-Enter slot (1-9): 5
-Slot taken. Try another.
-Enter slot (1-9): 3
+| X | O | X |
+| - | X | O |
+| - | - | X |
+
+You win!
 ```
+
+**Branch:** `uc9-check-win` | Builds on: `uc8-game-loop`
 
 ---
 
-## Full Game — All Use Cases Combined
-
-This branch contains the complete playable Tic-Tac-Toe game integrating UC1–UC5.
+## Full Game — All Use Cases (UC1–UC9)
 
 **How to Run:**
 ```bash
 javac src/TicTacToe.java
 java -cp src TicTacToe
-```
-
-**Game Flow:**
-```
-1. Board initialized and displayed (UC1)
-2. Toss assigns symbols and first turn (UC2)
-3. Player enters slot 1-9 (UC3)
-4. Slot converted to row/col (UC4)
-5. Move validated before placing (UC5)
-6. Repeat until win or draw
 ```
 
 **All Methods:**
@@ -68,8 +65,10 @@ java -cp src TicTacToe
 | `getUserSlot()` | UC3 | Read valid slot input (1–9) |
 | `slotToIndex(slot)` | UC4 | Convert slot → row/col |
 | `isValidMove(row, col)` | UC5 | Check bounds and empty cell |
-
-**Branch:** `uc5-validate-move` | Builds on: `uc4-slot-to-index`
+| `placeMove(row, col, symbol)` | UC6 | Update board with symbol |
+| `computerMove()` | UC7 | Random valid computer move |
+| `playGame()` | UC8 | Turn-based loop until win/draw |
+| `checkWin(symbol)` | UC9 | Detect win via rows/cols/diagonals |
 
 ---
 
@@ -81,4 +80,8 @@ java -cp src TicTacToe
 | `uc2-toss` | UC2 | Toss to decide first player |
 | `uc3-user-input` | UC3 | Accept user slot input (1–9) |
 | `uc4-slot-to-index` | UC4 | Convert slot to row/col index |
-| `uc5-validate-move` ← **you are here** | UC5 | Validate move + full game |
+| `uc5-validate-move` | UC5 | Validate move (bounds + empty cell) |
+| `uc6-place-move` | UC6 | Place move on board |
+| `uc7-computer-move` | UC7 | Computer random move |
+| `uc8-game-loop` | UC8 | Turn-based game loop |
+| `uc9-check-win` ← **you are here** | UC9 | Check winning condition + full game |
