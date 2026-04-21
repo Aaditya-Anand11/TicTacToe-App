@@ -4,72 +4,38 @@ Console-based Tic-Tac-Toe game (Human vs Computer) — Java.
 
 ---
 
-## UC5 — Validate User Move
+## UC6 — Place Move on Board
 
-**Goal:** Ensure the chosen slot is within bounds and the cell is not already taken.
+**Goal:** Update the board with the player's or computer's symbol at the chosen position.
 
-**Actor:** Game System
+**Actor:** Human Player / Computer Player
 
 **Flow:**
 ```
-Row & col received → isValidMove() → accepted or rejected → re-prompt if invalid
+Valid move confirmed (UC5) → placeMove() → board updated
 ```
 
 **Key Concepts:**
-- Conditional logic and boundary checking
-- Defensive programming
-- Integration with UC3 (input) and UC4 (index conversion)
+- State Update
+- Array Indexing
+- Reusable Methods (called by both player and computer)
 
-**Methods:**
+**Method:**
 | Method | Description |
 |--------|-------------|
-| `isValidMove(int row, int col)` | Returns `true` if row/col are 0–2 **and** cell equals `'-'` |
-
-**Validation Rules:**
-- `row` must be `0, 1, or 2`
-- `col` must be `0, 1, or 2`
-- `board[row][col]` must be `'-'` (empty)
+| `placeMove(int row, int col, char symbol)` | Sets `board[row][col] = symbol` |
 
 **Sample Output:**
 ```
 Enter slot (1-9): 5
-Slot taken. Try another.
-Enter slot (1-9): 3
+Placed 'X' at row=1, col=1
+
+| - | - | - |
+| - | X | - |
+| - | - | - |
 ```
 
----
-
-## Full Game — All Use Cases Combined
-
-This branch contains the complete playable Tic-Tac-Toe game integrating UC1–UC5.
-
-**How to Run:**
-```bash
-javac src/TicTacToe.java
-java -cp src TicTacToe
-```
-
-**Game Flow:**
-```
-1. Board initialized and displayed (UC1)
-2. Toss assigns symbols and first turn (UC2)
-3. Player enters slot 1-9 (UC3)
-4. Slot converted to row/col (UC4)
-5. Move validated before placing (UC5)
-6. Repeat until win or draw
-```
-
-**All Methods:**
-| Method | UC | Description |
-|--------|----|-------------|
-| `initBoard()` | UC1 | Initialize 3×3 board with `'-'` |
-| `printBoard()` | UC1 | Print board with nested loops |
-| `toss()` | UC2 | Randomly assign X/O and first turn |
-| `getUserSlot()` | UC3 | Read valid slot input (1–9) |
-| `slotToIndex(slot)` | UC4 | Convert slot → row/col |
-| `isValidMove(row, col)` | UC5 | Check bounds and empty cell |
-
-**Branch:** `uc5-validate-move` | Builds on: `uc4-slot-to-index`
+**Branch:** `uc6-place-move` | Builds on: `uc5-validate-move`
 
 ---
 
@@ -81,4 +47,8 @@ java -cp src TicTacToe
 | `uc2-toss` | UC2 | Toss to decide first player |
 | `uc3-user-input` | UC3 | Accept user slot input (1–9) |
 | `uc4-slot-to-index` | UC4 | Convert slot to row/col index |
-| `uc5-validate-move` ← **you are here** | UC5 | Validate move + full game |
+| `uc5-validate-move` | UC5 | Validate move (bounds + empty cell) |
+| `uc6-place-move` ← **you are here** | UC6 | Place move on board |
+| `uc7-computer-move` | UC7 | Computer random move |
+| `uc8-game-loop` | UC8 | Turn-based game loop |
+| `uc9-check-win` | UC9 | Check winning condition + full game |
