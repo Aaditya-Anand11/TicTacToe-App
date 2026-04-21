@@ -21,79 +21,56 @@ java -cp src TicTacToe
 | UC2 | [`uc2-toss`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc2-toss) | Toss to decide first player and assign symbols |
 | UC3 | [`uc3-user-input`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc3-user-input) | Accept user slot input (1–9) |
 | UC4 | [`uc4-slot-to-index`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc4-slot-to-index) | Convert slot number to board row/col index |
-| UC5 | [`uc5-validate-move`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc5-validate-move) | Validate move (bounds + empty cell) + full game |
+| UC5 | [`uc5-validate-move`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc5-validate-move) | Validate move (bounds + empty cell) |
+| UC6 | [`uc6-place-move`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc6-place-move) | Place move on board |
+| UC7 | [`uc7-computer-move`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc7-computer-move) | Computer makes a random valid move |
+| UC8 | [`uc8-game-loop`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc8-game-loop) | Continuous turn-based game loop |
+| UC9 | [`uc9-check-win`](https://github.com/Aaditya-Anand11/TicTacToe-App/tree/uc9-check-win) | Check winning condition + full game |
 
 ---
 
 ## UC1 — Display Empty Board
 
-**Goal:** Display an empty 3×3 Tic-Tac-Toe board on the console.
+**Flow:** `initBoard() → printBoard()`  
+**Concepts:** 2D Array, Initialization, Nested Loops
 
-**Flow:** `User runs program → initBoard() → printBoard()`
-
-**Key Concepts:** 2D Array, Initialization Logic, Nested Loops, Console Output
-
-**Methods:**
 | Method | Description |
 |--------|-------------|
 | `initBoard()` | Fills all 9 cells with `'-'` |
 | `printBoard()` | Prints board with nested loops |
 
-**Sample Output:**
-```
-| - | - | - |
-| - | - | - |
-| - | - | - |
-```
-
 ---
 
 ## UC2 — Toss to Decide First Player and Symbol
 
-**Goal:** Randomly decide who plays first and assign X or O.
+**Flow:** `toss() → assign X/O → set playerTurn`  
+**Concepts:** Random Number Generation, Conditional Logic, Game State
 
-**Flow:** `Game starts → toss() → assign X/O → set playerTurn`
-
-**Key Concepts:** Random Number Generation, Conditional Logic, Game State Variables
-
-**Methods:**
 | Method | Description |
 |--------|-------------|
-| `toss()` | `Random.nextInt(2)` decides first player, assigns symbols |
+| `toss()` | `Random.nextInt(2)` assigns symbols and decides who goes first |
 
 ---
 
 ## UC3 — Accept User Slot Input (1–9)
 
-**Goal:** Allow the user to enter a valid slot number between 1 and 9.
+**Flow:** `Scanner reads input → validate range → return slot`  
+**Concepts:** User Input Handling, Separation of Concerns
 
-**Flow:** `User enters slot → Scanner reads input → validate range → return slot`
-
-**Key Concepts:** User Input Handling, Method Creation, Separation of Concerns
-
-**Methods:**
 | Method | Description |
 |--------|-------------|
-| `getUserSlot()` | Reads integer input, re-prompts if invalid (non-int or out of range) |
+| `getUserSlot()` | Reads integer input, re-prompts if invalid |
 
 ---
 
 ## UC4 — Convert Slot (1–9) to Board Index
 
-**Goal:** Convert user-entered slot into row and column indices for the 2D array.
+**Flow:** `slotToIndex(slot) → row & col`  
+**Concepts:** Zero-based Indexing, Division and Modulo
 
-**Flow:** `Slot entered → slotToIndex() → row & col generated`
-
-**Key Concepts:** Zero-based Indexing, Division and Modulo, Utility Methods
-
-**Formula:**
 ```
-row = (slot - 1) / 3
-col = (slot - 1) % 3
-```
+row = (slot - 1) / 3      col = (slot - 1) % 3
 
-**Slot → Index Mapping:**
-```
  1 | 2 | 3        [0][0] | [0][1] | [0][2]
  4 | 5 | 6   →   [1][0] | [1][1] | [1][2]
  7 | 8 | 9        [2][0] | [2][1] | [2][2]
@@ -103,16 +80,64 @@ col = (slot - 1) % 3
 
 ## UC5 — Validate User Move
 
-**Goal:** Ensure the move is within bounds and the cell is not already taken.
+**Flow:** `isValidMove(row, col) → accepted or rejected`  
+**Concepts:** Boundary Checking, Defensive Programming
 
-**Flow:** `Row & col received → isValidMove() → accepted or rejected`
-
-**Key Concepts:** Conditional Logic, Boundary Checking, Defensive Programming
-
-**Methods:**
 | Method | Description |
 |--------|-------------|
-| `isValidMove(row, col)` | `true` if row/col are 0–2 **and** `board[row][col] == '-'` |
+| `isValidMove(row, col)` | `true` if row/col are 0–2 **and** cell is `'-'` |
+
+---
+
+## UC6 — Place Move on Board
+
+**Flow:** `placeMove(row, col, symbol) → board updated`  
+**Concepts:** State Update, Array Indexing, Reusable Methods
+
+| Method | Description |
+|--------|-------------|
+| `placeMove(row, col, symbol)` | Sets `board[row][col] = symbol` |
+
+---
+
+## UC7 — Computer Makes a Random Move
+
+**Flow:** `random slot → slotToIndex() → isValidMove() loop → placeMove()`  
+**Concepts:** Random Generation, do-while Loop, Logic Reuse
+
+| Method | Description |
+|--------|-------------|
+| `computerMove()` | Picks random valid slot, places computer symbol |
+
+---
+
+## UC8 — Continuous Turn-Based Game Loop
+
+**Flow:** `while → player/computer move → draw check → switch turn`  
+**Concepts:** While Loop, Game State Flags, Turn Switching
+
+| Method | Description |
+|--------|-------------|
+| `playGame()` | Main loop — alternates turns, stops on win/draw |
+| `isBoardFull()` | `true` when no empty cells remain |
+
+---
+
+## UC9 — Check Winning Condition
+
+**Flow:** `checkWin(symbol) → rows → columns → diagonals`  
+**Concepts:** Pattern Matching, Logical Conditions, Loop-Based Checks
+
+| Method | Description |
+|--------|-------------|
+| `checkWin(symbol)` | Checks 3 rows, 3 columns, 2 diagonals for a win |
+
+```
+Rows:        [r][0]==[r][1]==[r][2]   for r in 0,1,2
+Columns:     [0][c]==[1][c]==[2][c]   for c in 0,1,2
+Diagonal 1:  [0][0]==[1][1]==[2][2]
+Diagonal 2:  [0][2]==[1][1]==[2][0]
+```
 
 ---
 
@@ -126,3 +151,7 @@ col = (slot - 1) % 3
 | `getUserSlot()` | UC3 | Read valid slot input (1–9) |
 | `slotToIndex(slot)` | UC4 | Convert slot → row/col |
 | `isValidMove(row, col)` | UC5 | Check bounds and empty cell |
+| `placeMove(row, col, symbol)` | UC6 | Update board with symbol |
+| `computerMove()` | UC7 | Random valid computer move |
+| `playGame()` | UC8 | Turn-based loop until win/draw |
+| `checkWin(symbol)` | UC9 | Detect win via rows/cols/diagonals |
